@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║                        testng.xml                                    ║
+║  Master suite configuration for the TestNG Annotation Demo project   ║
+║                                                                      ║
+║  Controls:                                                           ║
+║   • Suite-level settings (name, verbose, parallel mode)              ║
+║   • Listener registration                                            ║
+║   • Test blocks (each maps to @BeforeTest / @AfterTest scope)        ║
+║   • Group inclusions / exclusions                                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+
+<suite name="TestNG-Annotation-Demo-Suite" verbose="2" thread-count="1">
+
+    <!-- ─── Global Listener ─────────────────────────────────────── -->
+    <listeners>
+        <listener class-name="com.testng.demo.listeners.TestNGListener"/>
+    </listeners>
+
+    <!-- ─── Suite Setup (runs @BeforeSuite / @AfterSuite) ──────── -->
+    <test name="Suite-Setup" preserve-order="true">
+        <classes>
+            <class name="com.testng.demo.tests.SuiteSetupTest"/>
+        </classes>
+    </test>
+
+    <!-- ─── SMOKE Tests ─────────────────────────────────────────── -->
+    <!--  Only tests tagged with group "smoke" will execute here      -->
+    <test name="Smoke-Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testng.demo.tests.UserModuleTest"/>
+            <class name="com.testng.demo.tests.ProductModuleTest"/>
+            <class name="com.testng.demo.tests.OrderModuleTest"/>
+        </classes>
+    </test>
+
+    <!-- ─── SANITY Tests ────────────────────────────────────────── -->
+    <test name="Sanity-Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="sanity"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testng.demo.tests.ProductModuleTest"/>
+            <class name="com.testng.demo.tests.DataProviderTest"/>
+        </classes>
+    </test>
+
+    <!-- ─── REGRESSION Tests ────────────────────────────────────── -->
+    <!--  Runs ALL regression tests; sanity group excluded here       -->
+    <test name="Regression-Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="regression"/>
+                <exclude name="sanity"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testng.demo.tests.UserModuleTest"/>
+            <class name="com.testng.demo.tests.ProductModuleTest"/>
+            <class name="com.testng.demo.tests.OrderModuleTest"/>
+            <class name="com.testng.demo.tests.DataProviderTest"/>
+        </classes>
+    </test>
+
+</suite>
