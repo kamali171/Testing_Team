@@ -2,9 +2,9 @@ package com.testng.demo.listeners;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
-import com.testng.ITestContext;
-import com.testng.ITestListener;
-import com.testng.ITestResult;
+import org.testng.ITestContext;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
 import com.testng.demo.utils.ExtentReportManager;
 import com.testng.demo.utils.ExecutionLogger;
 

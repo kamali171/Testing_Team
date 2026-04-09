@@ -1,7 +1,7 @@
 package com.testng.demo.tests;
 
-import com.testng.annotations.AfterSuite;
-import com.testng.annotations.BeforeSuite;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
 import com.testng.demo.utils.ExecutionLogger;
 
 /**
